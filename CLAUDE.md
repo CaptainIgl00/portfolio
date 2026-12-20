@@ -38,13 +38,12 @@ No test framework or linter is configured.
 
 ## Deployment
 
-Pushes to `main` trigger GitHub Actions CI/CD (`.github/workflows/deploy.yml`):
-1. Build with Node 20 and `npm ci --frozen-lockfile`
-2. rsync `.output/public/` to VPS at `/srv/www/portfolio/releases/<timestamp>/`
-3. Atomic symlink swap to `/srv/www/portfolio/current`
-4. Keeps 3 most recent releases for rollback
+Pushes to `main` trigger GitHub Actions (`.github/workflows/deploy.yml`):
+1. Build with Node 22 (`npm ci` + `npm run build`), all routes prerendered into `.output/public`
+2. Sanity-check the output (prerendered routes, `_nuxt` bundles)
+3. Upload `.output/public` as a Pages artifact and deploy it to GitHub Pages
 
-Web server is Caddy with automatic TLS, gzip/zstd compression, and long-lived asset caching.
+The custom domain `champagnedevops.fr` is set in the repo's Pages settings (no CNAME file needed with Actions deployments). GitHub Pages cannot send custom HTTP headers, so the CSP is set via a `<meta http-equiv>` tag in `nuxt.config.ts`. `public/404.html` is the static 404 page served by Pages.
 
 ## Conventions
 

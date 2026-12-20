@@ -16,6 +16,20 @@ const MANUAL_CHUNKS: ReadonlyArray<readonly [string, readonly string[]]> = [
 const IPX_HANDLER = fileURLToPath(new URL('./server/handlers/ipx.ts', import.meta.url))
 const IPX_MODULE_HANDLER = 'image/dist/runtime/server/routes/_ipx'
 
+// GitHub Pages ne permet pas d'envoyer d'en-têtes HTTP : la CSP (reprise de
+// l'ancien Caddyfile) passe par une balise meta. frame-ancestors et
+// X-Frame-Options ne sont pas applicables en meta.
+const CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "img-src 'self' data: https:",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com",
+  "font-src 'self' https://fonts.gstatic.com",
+  "connect-src 'self' https:",
+  "object-src 'none'",
+  "base-uri 'self'"
+].join('; ')
+
 export default defineNuxtConfig({
   devtools: { enabled: process.env.NODE_ENV === 'development' },
   compatibilityDate: '2025-09-13',
@@ -79,6 +93,8 @@ export default defineNuxtConfig({
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
+        { 'http-equiv': 'Content-Security-Policy', content: CONTENT_SECURITY_POLICY },
+        { name: 'referrer', content: 'strict-origin-when-cross-origin' },
         { name: 'description', content: 'Portfolio de Matheo Champagne, Ingénieur DevOps spécialisé en infrastructure cloud et développement' },
         { name: 'keywords', content: 'DevOps, Infrastructure, Cloud, Kubernetes, Docker, Python, FastAPI, Portfolio, Matheo Champagne, Ingénieur DevOps, champagnedevops.fr' },
         { name: 'author', content: 'Matheo Champagne' },
