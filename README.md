@@ -26,6 +26,4 @@ npm run build         # Build + prerender dans .output/public
 - **En-têtes** : Pages n'accepte pas d'en-têtes HTTP custom ; la CSP est posée en `<meta>` dans `nuxt.config.ts`
 - **404** : `public/404.html`, servie par Pages pour toute route inconnue
 
-`Caddyfile` / `reload-caddy.sh` : config de l'ancien VPS (151.80.60.62), à supprimer une fois le VPS résilié.
-
 **Site live :** https://champagnedevops.fr
